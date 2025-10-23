@@ -1,0 +1,54 @@
+# =========================
+# Python & Flask .gitignore
+# =========================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment folders
+venv/
+env/
+.venv/
+
+# Environment variable files (if any)
+.env
+.env.local
+.env.*
+
+# Flask cache and instance
+instance/
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python egg files
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Pytest cache
+.pytest_cache/
+
+# Node or JS cache (if any)
+node_modules/
+
+# Backup files
+*.bak
+*.swp
+
+# IDE settings
+.idea/
+*.sublime-workspace
+*.sublime-project

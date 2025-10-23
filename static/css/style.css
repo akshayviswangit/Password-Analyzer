@@ -1,0 +1,96 @@
+/* static/css/style.css
+   Hacker/terminal theme: dark background, neon green/cyan accents,
+   monospace fonts, glowing borders.
+*/
+:root{
+  --bg: #071014;
+  --panel: #0b1619;
+  --accent: #00ff99; /* neon green */
+  --accent2: #00e5ff; /* cyan alternative */
+  --muted: #8fb3b7;
+  --glass: rgba(255,255,255,0.02);
+  --glow: 0 0 12px rgba(0,255,153,0.08);
+  font-family: "Fira Mono", "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background: linear-gradient(180deg, #041014 0%, #071014 100%);
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+/* Terminal card */
+.terminal{
+  width:980px;
+  max-width:95%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(0,255,153,0.06);
+  border-radius:12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6), var(--glow);
+  overflow:hidden;
+}
+
+/* header */
+.terminal-header{
+  display:flex;
+  align-items:center;
+  padding:10px 14px;
+  background:linear-gradient(90deg, rgba(0,0,0,0.15), rgba(0,0,0,0));
+  border-bottom:1px solid rgba(255,255,255,0.02);
+}
+.dots{display:flex; gap:6px; align-items:center}
+.dot{width:11px; height:11px; border-radius:50%; display:inline-block; box-shadow: 0 0 6px rgba(0,0,0,0.8)}
+.dot.red{background:#ff5f56}
+.dot.yellow{background:#ffbd2e}
+.dot.green{background:#27c93f}
+.title{margin-left:auto; color:var(--muted); font-weight:600; font-size:12px; letter-spacing:0.12em}
+
+/* body layout */
+.terminal-body{display:flex; gap:18px; padding:18px;}
+.left{flex:1}
+.right{width:320px; background:var(--panel); padding:12px; border-radius:8px; border:1px solid rgba(0,255,153,0.03)}
+
+/* input row */
+.label{display:block; margin-bottom:8px; color:var(--accent); font-size:13px}
+.input-row{display:flex; gap:8px; align-items:center}
+#password{flex:1; padding:12px 14px; background:transparent; border:1px solid rgba(0,255,153,0.07); color:var(--muted); outline:none; border-radius:6px; box-shadow: 0 4px 18px rgba(0,0,0,0.6)}
+#password::placeholder{color:#27423f}
+button{padding:8px 10px; background:transparent; border:1px solid rgba(0,255,153,0.06); color:var(--accent); border-radius:6px; cursor:pointer}
+button:hover{box-shadow:0 0 8px rgba(0,255,153,0.06)}
+
+/* meter */
+.meter-wrap{margin-top:14px}
+.meter-bar{height:14px; background:rgba(255,255,255,0.02); border-radius:8px; overflow:hidden; border:1px solid rgba(0,255,153,0.03)}
+.meter-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 0 20px rgba(0,255,153,0.08); transition: width 300ms ease}
+.meter-info{display:flex; justify-content:space-between; margin-top:8px; color:var(--muted); font-size:13px}
+
+/* circular chart */
+.circular-chart{width:120px; height:120px; display:block; margin-top:16px}
+.circle-bg{fill:none; stroke:#061013; stroke-width:3.8}
+.circle{fill:none; stroke:var(--accent); stroke-width:3.8; stroke-linecap:round; transition: stroke-dasharray 500ms ease}
+.percentage{fill:var(--muted); font-size:0.4em; text-anchor:middle;}
+
+/* terminal output suggestions */
+.terminal-output{background:#041214; padding:10px; border-radius:6px; color:#b2f7d9; font-size:12px; margin-top:12px; min-height:60px; overflow:auto; border:1px solid rgba(0,255,153,0.03)}
+
+/* details */
+.right h3{color:var(--accent); margin:0 0 8px}
+.right pre{background:transparent; color:var(--muted); white-space:pre-wrap; font-size:13px; max-height:360px; overflow:auto}
+
+/* footer */
+.terminal-footer{padding:10px 14px; border-top:1px solid rgba(255,255,255,0.02); color:#6ba09a; font-size:12px; display:flex; justify-content:center}
+
+/* warnings */
+.warning{margin-top:10px; color:#f7c46b; font-size:13px}
+
+/* small responsive */
+@media (max-width:880px){
+  .terminal-body{flex-direction:column}
+  .right{width:100%}
+}

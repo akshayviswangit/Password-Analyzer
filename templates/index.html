@@ -1,0 +1,83 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Password Strength Analyzer — Hacker Theme</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Use monospace fonts and base settings -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Optional: load zxcvbn JS from CDN for client-side advanced estimates -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js" integrity="" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="terminal">
+    <header class="terminal-header">
+      <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="title">PASSWORD-ANALYZER v0.1</div>
+    </header>
+
+    <main class="terminal-body">
+      <div class="left">
+        <label class="label">Enter password (DEMO ONLY)</label>
+        <div class="input-row">
+          <input id="password" type="password" placeholder="Type password to analyze" />
+          <button id="toggle">Show</button>
+          <button id="copy">Copy</button>
+        </div>
+
+        <div class="meter-wrap">
+          <div id="meter-bar" class="meter-bar">
+            <div id="meter-fill" class="meter-fill"></div>
+          </div>
+          <div class="meter-info">
+            <div id="score-label">Strength: —</div>
+            <div id="score-value">0%</div>
+          </div>
+        </div>
+
+        <!-- Optional alternate visualisations -->
+        <div class="alt-visuals">
+          <svg id="meter-circle" viewBox="0 0 36 36" class="circular-chart">
+            <path class="circle-bg"
+                  d="M18 2.0845
+                     a 15.9155 15.9155 0 0 1 0 31.831
+                     a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <path id="circle-bar" class="circle"
+                  stroke-dasharray="0, 100"
+                  d="M18 2.0845
+                     a 15.9155 15.9155 0 0 1 0 31.831
+                     a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <text id="circle-text" x="18" y="20.35" class="percentage">0%</text>
+          </svg>
+
+          <pre id="terminal-output" class="terminal-output">
+> Suggestions will appear here...
+          </pre>
+        </div>
+
+        <div class="warning">
+          ⚠️ Demo only — do not enter real passwords.
+        </div>
+      </div>
+
+      <div class="right">
+        <h3>Details</h3>
+        <pre id="details">
+No analysis yet.
+        </pre>
+      </div>
+    </main>
+
+    <footer class="terminal-footer">
+      <div>Press <kbd>Enter</kbd> to analyze • Live client + server checks</div>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
